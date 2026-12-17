@@ -1,16 +1,16 @@
 ---
-# Port for Debug info
-listen: ":6060"
+# Local debug server. Bind to localhost only; it has no authentication.
+listen: "127.0.0.1:6060"
 logger:
 - logger: ''
   file: stdout
-  level: debug
+  level: info
   encoding: json
   encoding_time: iso8601
   encoding_duration: seconds
 # Only sqlite3 was tested
 database_type: sqlite3
-database_url: "./github2telegram.sqlite3"
+database_url: "/data/github2telegram.sqlite3"
 database_login: ''
 database_password: ''
 # Username that will have access to bot controls. Currently only one can be specified

@@ -1,0 +1,17 @@
+services:
+  github2telegram:
+    build: .
+    image: github2telegram:secure
+    container_name: github2telegram
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    user: "${UID}:${GID}"
+    volumes:
+      - ./config.yaml:/config.yaml:ro
+      - ./data:/data

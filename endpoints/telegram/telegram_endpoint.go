@@ -424,10 +424,9 @@ func (e *TelegramEndpoint) isRepoNameValid(repo string) error {
 	for i, s := range repoNameSplit {
 		if !re.MatchString(s) {
 			if i == 0 {
-				return fmt.Errorf("user/org contains invalid characters, it must match regex `" + validateRegexString + "`")
-			} else {
-				return fmt.Errorf("repo-name contains invalid characters, it must match regex `" + validateRegexString + "`")
+				return fmt.Errorf("user/org contains invalid characters, it must match regex `%s`", validateRegexString)
 			}
+			return fmt.Errorf("repo-name contains invalid characters, it must match regex `%s`", validateRegexString)
 		}
 	}
 
@@ -443,7 +442,7 @@ func (e *TelegramEndpoint) isFilterNameValid(filterName string) error {
 	}
 
 	if !re.MatchString(filterName) {
-		return fmt.Errorf("filter_name contains invalid characters, it must match regex `" + validateRegexString + "`")
+		return fmt.Errorf("filter_name contains invalid characters, it must match regex `%s`", validateRegexString)
 	}
 
 	return nil

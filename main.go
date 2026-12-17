@@ -8,7 +8,6 @@ import (
 	"io/ioutil"
 	"log"
 	"net/http"
-	_ "net/http/pprof"
 
 	"github.com/Civil/github2telegram/configs"
 	"github.com/Civil/github2telegram/db"
@@ -53,9 +52,15 @@ func main() {
 				zap.Error(err),
 			)
 		}
+		logger = zapwriter.Logger("main")
 	}
 
-	logger.Debug("loaded config", zap.Any("config", configs.Config))
+	logger.Debug("loaded config",
+		zap.String("listen", configs.Config.Listen),
+		zap.String("database_type", configs.Config.DatabaseType),
+		zap.Duration("polling_interval", configs.Config.PollingInterval),
+		zap.Int("endpoints", len(configs.Config.Endpoints)),
+	)
 
 	if configs.Config.DatabaseType != "sqlite3" {
 		logger.Fatal("unsupported database",
@@ -77,7 +82,8 @@ func main() {
 	endpointsInitialized := 0
 	for name, cfg := range configs.Config.Endpoints {
 		logger.Debug("initializing endpoint",
-			zap.Any("endpoint_config", cfg),
+			zap.String("name", name),
+			zap.String("type", cfg.Type),
 		)
 		if cfg.Type == "telegram" {
 			configs.Config.Senders[name], err = telegram.InitializeTelegramEndpoint(cfg.Token, exitChan, database,

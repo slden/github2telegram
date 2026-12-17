@@ -1,0 +1,10 @@
+.git
+.github
+.idea
+vendor
+*.md
+config.yaml
+*.sqlite3
+*.db
+github2telegram
+ca-certificates.crt

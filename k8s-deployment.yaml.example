@@ -9,7 +9,7 @@ data:
     logger:
     - logger: ''
       file: stdout
-      level: debug
+      level: info
       encoding: json
       encoding_time: iso8601
       encoding_duration: seconds
@@ -42,12 +42,25 @@ spec:
       labels:
         app: github2telegram
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: github2telegram
-        image: wwwlde/github2telegram
+        image: github2telegram:secure
         args:
           - -c
           - /config.yaml
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+              - ALL
         resources:
           requests:
             cpu: 100m
